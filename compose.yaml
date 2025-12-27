@@ -1,0 +1,38 @@
+# Quiz Arena - Docker Compose Configuration
+# For Linera Buildathon Submission
+#
+# Run with: docker compose up --build
+
+services:
+  quiz-arena:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: quiz-arena
+    ports:
+      # Frontend (Vite dev server)
+      - "5173:5173"
+      # Linera Faucet
+      - "8080:8080"
+      # Linera GraphQL Service
+      - "8081:8081"
+      # Linera Validator gRPC
+      - "9001:9001"
+      # Linera Validator Proxy
+      - "13001:13001"
+    environment:
+      - RUST_LOG=info
+      - RUST_BACKTRACE=1
+    volumes:
+      # Persist logs for debugging
+      - linera-logs:/tmp/linera/logs
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5173"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 120s
+    restart: unless-stopped
+
+volumes:
+  linera-logs:

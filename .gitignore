@@ -1,0 +1,67 @@
+# Rust
+/target/
+**/*.rs.bk
+*.pdb
+Cargo.lock
+
+# Linera
+.linera-net/
+*.log
+*.db
+/wallet/
+/storage/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# Frontend Build
+/frontend/dist/
+/frontend/build/
+/frontend/.vite/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Temporary files
+*.tmp
+*.temp
+iteration-*.txt
+deployment-iteration-*.txt
+
+# Development scripts (keep only deploy-production.sh)
+deploy-and-run.sh
+deploy-complete.sh
+deploy-correct.sh
+deploy-cross-chain.sh
+deploy-final-solution.sh
+deploy-fresh.sh
+deploy-guide-pattern.sh
+deploy-immediate.sh
+deploy-manual.sh
+deploy-memory-storage.sh
+deploy-true-cross-chain.sh
+deploy-v0.15.8.sh
+final-deploy.sh
+simple-deploy.sh
+start.sh
+start-with-blockchain.sh
+verify-cross-chain.sh
+autonomous-*.sh
+autonomous-*.ps1
+autonomous-*.log
+apply_fixes.sh
+run.bash

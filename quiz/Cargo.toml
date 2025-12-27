@@ -1,0 +1,24 @@
+[package]
+name = "quiz"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+linera-sdk = { workspace = true }
+async-graphql = { workspace = true }
+serde = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+linera-sdk = { workspace = true, features = ["test"] }
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "quiz_contract"
+path = "src/contract.rs"
+
+[[bin]]
+name = "quiz_service"
+path = "src/service.rs"
